@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Morgan — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F4EF;
+    --ink: #1A1814;
+    --muted: #7A7570;
+    --accent: #C8522A;
+    --card-bg: #FFFFFF;
+    --border: rgba(26,24,20,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2.5rem;
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 3rem;
+    align-items: center;
+    padding: 6rem 2.5rem 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    border: 1.5px solid var(--ink);
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  /* AVATAR */
+  .avatar-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .avatar {
+    width: 300px;
+    height: 380px;
+    background: linear-gradient(145deg, #D4C5B2 0%, #B8A898 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .avatar-initials {
+    font-family: var(--serif);
+    font-size: 6rem;
+    color: rgba(255,255,255,0.6);
+    padding-bottom: 1rem;
+    user-select: none;
+  }
+  .avatar-badge {
+    position: absolute;
+    bottom: -12px;
+    right: -12px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border-radius: 2px;
+  }
+
+  /* STATS */
+  .stats-wrap {
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+  .stat {
+    padding: 2rem 0;
+    text-align: center;
+    border-right: 0.5px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--ink);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* WORK */
+  .section {
+    padding: 5rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 3rem;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--ink);
+  }
+  .see-all {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .see-all:hover { color: var(--accent); }
+
+  /* PROJECTS GRID */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .project-card {
+    background: var(--card-bg);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .project-thumb {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 3rem;
+    letter-spacing: -0.02em;
+  }
+  .thumb-1 { background: #1A1814; color: #F7F4EF; }
+  .thumb-2 { background: #C8522A; color: #FAEEE8; }
+  .thumb-3 { background: #2D4A3E; color: #E1F5EE; }
+  .thumb-4 { background: #4A3528; color: #FAE8D4; }
+  .project-info { padding: 1.25rem 1.5rem 1.5rem; }
+  .project-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .skill-item {
+    padding: 1.5rem;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    transition: border-color 0.2s;
+  }
+  .skill-item:hover { border-color: var(--accent); }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .skill-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .skill-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* CONTACT */
+  .contact {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 5rem 2.5rem;
+    text-align: center;
+  }
+  .contact h2 {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--bg);
+    margin-bottom: 1rem;
+  }
+  .contact p { color: rgba(247,244,239,0.6); margin-bottom: 2rem; font-size: 1rem; }
+  .contact .btn-primary { background: var(--accent); border-color: var(--accent); }
+  .contact .btn-primary:hover { background: #D96535; border-color: #D96535; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; }
+  .contact-link {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(247,244,239,0.5);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--bg); }
+
+  /* FOOTER */
+  footer {
+    padding: 1.5rem 2.5rem;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; }
+    .avatar-wrap { display: none; }
+    .projects { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .section, nav { padding-left: 1.25rem; padding-right: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Alex Morgan</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-label">Designer & Developer</p>
+    <h1>Crafting digital<br><em>experiences</em><br>that matter.</h1>
+    <p class="hero-desc">I design and build thoughtful interfaces with a focus on clarity, emotion, and craft — turning complex ideas into products people love.</p>
+    <div class="btn-group">
+      <a href="#work" class="btn btn-primary">View my work →</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="avatar-wrap">
+    <div class="avatar">
+      <span class="avatar-initials">AM</span>
+      <div class="avatar-badge">Available for hire</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-wrap">
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">6+</span>
+      <span class="stat-label">Years Experience</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">40+</span>
+      <span class="stat-label">Projects Shipped</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">12</span>
+      <span class="stat-label">Happy Clients</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="work">
+  <div class="section-header">
+    <h2>Selected Work</h2>
+    <a href="#" class="see-all">All projects →</a>
+  </div>
+  <div class="projects">
+    <a href="#" class="project-card">
+      <div class="project-thumb thumb-1">01</div>
+      <div class="project-info">
+        <p class="project-tag">Branding · Web</p>
+        <p class="project-title">Volta Finance</p>
+        <p class="project-desc">Full brand identity and web platform for a sustainable fintech startup.</p>
+      </div>
+    </a>
+    <a href="#" class="project-card">
+      <div class="project-thumb thumb-2">02</div>
+      <div class="project-info">
+        <p class="project-tag">Product Design</p>
+        <p class="project-title">Bloom Health App</p>
+        <p class="project-desc">iOS wellness app with AI-powered journaling and mood tracking.</p>
+      </div>
+    </a>
+    <a href="#" class="project-card">
+      <div class="project-thumb thumb-3">03</div>
+      <div class="project-info">
+        <p class="project-tag">Design System</p>
+        <p class="project-title">Arbor Components</p>
+        <p class="project-desc">An open-source design system adopted by 20+ product teams.</p>
+      </div>
+    </a>
+    <a href="#" class="project-card">
+      <div class="project-thumb thumb-4">04</div>
+      <div class="project-info">
+        <p class="project-tag">E-commerce</p>
+        <p class="project-title">Ember Co. Store</p>
+        <p class="project-desc">Reimagined shopping experience with 40% improvement in conversion.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="section-header">
+    <h2>Expertise</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <div class="skill-icon">✦</div>
+      <p class="skill-name">UI / UX Design</p>
+      <p class="skill-desc">Figma, wireframing, prototyping, user research, and design systems.</p>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">◈</div>
+      <p class="skill-name">Frontend Dev</p>
+      <p class="skill-desc">React, TypeScript, Next.js, Tailwind CSS, and modern web APIs.</p>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">◐</div>
+      <p class="skill-name">Branding</p>
+      <p class="skill-desc">Logo design, visual identity, typography, and brand guidelines.</p>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">⬡</div>
+      <p class="skill-name">Motion Design</p>
+      <p class="skill-desc">After Effects, Lottie, CSS animations, and micro-interactions.</p>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">◻</div>
+      <p class="skill-name">Product Strategy</p>
+      <p class="skill-desc">Roadmapping, A/B testing, analytics, and cross-team collaboration.</p>
+    </div>
+    <div class="skill-item">
+      <div class="skill-icon">◎</div>
+      <p class="skill-name">Content Design</p>
+      <p class="skill-desc">UX writing, information architecture, and accessibility standards.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's build something.</h2>
+  <p>Open to freelance projects, full-time roles, and collaborations.</p>
+  <a href="mailto:alex@example.com" class="btn btn-primary" style="display:inline-flex; margin: 0 auto;">
+    Send me an email →
+  </a>
+  <div class="contact-links">
+    <a href="#" class="contact-link">LinkedIn</a>
+    <a href="#" class="contact-link">GitHub</a>
+    <a href="#" class="contact-link">Dribbble</a>
+    <a href="#" class="contact-link">Twitter</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Alex Morgan</span>
+  <span>Designed & built with care</span>
+</footer>
+
+</body>
+</html>
